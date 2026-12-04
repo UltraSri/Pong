@@ -22,7 +22,7 @@ public class PaddleMovement : MonoBehaviour
 
         if(Input.GetKey(moveUp))
         {
-            moveInput = 1f
+            moveInput = 1f;
         }
         else if(Input.GetKey(moveDown))
         {
@@ -32,6 +32,11 @@ public class PaddleMovement : MonoBehaviour
     
     private void FixedUpdate()
     {
-        rb.MovePosition(rb.position + Vector2.up * moveInput * moveSpeed * Time.fixedDeltaTime);
+         Vector2 newPosition = rb.position +
+         Vector2.up * moveInput * moveSpeed * Time.fixedDeltaTime;
+
+        newPosition.y = Mathf.Clamp(newPosition.y, -3.5f, 3.5f);
+
+        rb.MovePosition(newPosition);
     }
 }
