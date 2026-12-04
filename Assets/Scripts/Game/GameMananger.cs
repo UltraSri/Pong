@@ -23,7 +23,6 @@ public class GameMananger : MonoBehaviour
             player2Score++;
         }
 
-        Debug.Log("Player 1:" + player1Score + 
-        "Player 2:" + player2Score);
+        Debug.Log($"Score — Player 1: {player1Score} | Player 2: {player2Score}");
     }
 }

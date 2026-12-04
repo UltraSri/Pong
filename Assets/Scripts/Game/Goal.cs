@@ -6,18 +6,24 @@ public class Goal : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if(other.CompareTag("Ball"))
+        if (!other.CompareTag("Ball"))
         {
-            GameMananger.Instance.AddPoint(playerWhoScores);
-            other.transform.position = Vector3.zero;
+            return;
+        }
 
-            Rigidbody2D ballRb = other.GetComponent<Rigidbody2D>();
+        if (GameMananger.Instance == null)
+        {
+            Debug.LogError("Goal hit, but there is no GameMananger in the scene.");
+            return;
+        }
 
-            if(ballRb != null)
-            {
-                ballRb.linearVelocity = Vector2.zero;
-            }
+        GameMananger.Instance.AddPoint(playerWhoScores);
+        other.transform.position = Vector3.zero;
+
+        Rigidbody2D ballRb = other.attachedRigidbody;
+        if (ballRb != null)
+        {
+            ballRb.linearVelocity = Vector2.zero;
         }
     }
-
 }
