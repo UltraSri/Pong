@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PaddleMovement : MonoBehaviour
 {
@@ -20,14 +21,33 @@ public class PaddleMovement : MonoBehaviour
     {
         moveInput = 0f;
 
-        if(Input.GetKey(moveUp))
+        if(IsKeyPressed(moveUp))
         {
             moveInput = 1f;
         }
-        else if(Input.GetKey(moveDown))
+        else if(IsKeyPressed(moveDown))
         {
             moveInput = -1f;
         }
+    }
+
+    private static bool IsKeyPressed(KeyCode keyCode)
+    {
+        if (Keyboard.current == null)
+        {
+            return false;
+        }
+
+        Key key = keyCode switch
+        {
+            KeyCode.W => Key.W,
+            KeyCode.S => Key.S,
+            KeyCode.UpArrow => Key.UpArrow,
+            KeyCode.DownArrow => Key.DownArrow,
+            _ => Key.None
+        };
+
+        return key != Key.None && Keyboard.current[key].isPressed;
     }
     
     private void FixedUpdate()
