@@ -11,6 +11,7 @@ public class GameMananger : MonoBehaviour
     [SerializeField] private TMP_Text player1ScoreText;
     [SerializeField] private TMP_Text player2ScoreText;
     [SerializeField] private int winningScore = 7;
+    [SerializeField] private VictoryUI victoryUI;
     private bool gameOver = false;
     public bool IsGameOver => gameOver;
 
@@ -35,6 +36,7 @@ public class GameMananger : MonoBehaviour
         if(player1Score >= winningScore || player2Score >= winningScore)
         {
             gameOver = true;
+            victoryUI.ShowWinner(player1Score >= winningScore ? 1 : 2);
             Debug.Log(player1Score >= winningScore? "Player 1 Wins!" : "Player 2 Wins!");
         }
         Debug.Log($"Score — Player 1: {player1Score} | Player 2: {player2Score}");
