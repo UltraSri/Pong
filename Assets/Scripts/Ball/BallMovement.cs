@@ -9,6 +9,8 @@ public class BallMovement : MonoBehaviour
 
    private Rigidbody2D rb;
    private float currentSpeed;
+   [SerializeField] private float restartDelay = 1f;
+   private bool isWaitingToLaunch;
 
    private void Awake()
     {
@@ -17,6 +19,24 @@ public class BallMovement : MonoBehaviour
    private void Start()
     {
         LaunchBall();
+    }
+
+    private void RestartBall()
+    {
+        if(!isWaitingToLaunch)
+        {
+            StartCoroutine(RestartAfterDelay());
+        }
+    }
+
+    private System.Collections.IEnumerator RestartAfterDelay()
+    {
+        isWaitingToLaunch = true;
+
+        yield return new WaitForSeconds(restartDelay);
+
+        LaunchBall();
+        isWaitingToLaunch = false;
     }
 
     private void LaunchBall()

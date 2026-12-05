@@ -25,5 +25,12 @@ public class Goal : MonoBehaviour
         {
             ballRb.linearVelocity = Vector2.zero;
         }
+
+        BallMovement ballMovement = other.GetComponent<BallMovement>();
+
+        if(ballMovement != null)
+        {
+            ballMovement.SendMessage("RestartBall", SendMessageOptions.DontRequireReceiver);
+        }
     }
 }
