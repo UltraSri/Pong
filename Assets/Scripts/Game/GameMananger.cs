@@ -10,6 +10,9 @@ public class GameMananger : MonoBehaviour
     [Header("Score Display")]
     [SerializeField] private TMP_Text player1ScoreText;
     [SerializeField] private TMP_Text player2ScoreText;
+    [SerializeField] private int winningScore = 7;
+    private bool gameOver = false;
+    public bool IsGameOver => gameOver;
 
     private void Awake()
     {
@@ -19,6 +22,7 @@ public class GameMananger : MonoBehaviour
 
     public void AddPoint(int playerNumber)
     {
+        if(gameOver) return;
         if(playerNumber == 1)
         {
             player1Score++;
@@ -28,6 +32,11 @@ public class GameMananger : MonoBehaviour
             player2Score++;
         }
         UpdateScoreDisplay();
+        if(player1Score >= winningScore || player2Score >= winningScore)
+        {
+            gameOver = true;
+            Debug.Log(player1Score >= winningScore? "Player 1 Wins!" : "Player 2 Wins!");
+        }
         Debug.Log($"Score — Player 1: {player1Score} | Player 2: {player2Score}");
     }
 
