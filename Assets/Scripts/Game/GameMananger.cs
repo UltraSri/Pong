@@ -36,6 +36,7 @@ public class GameMananger : MonoBehaviour
         if(player1Score >= winningScore || player2Score >= winningScore)
         {
             gameOver = true;
+            Time.timeScale = 0f;
             victoryUI.ShowWinner(player1Score >= winningScore ? 1 : 2);
             Debug.Log(player1Score >= winningScore? "Player 1 Wins!" : "Player 2 Wins!");
         }
@@ -46,5 +47,23 @@ public class GameMananger : MonoBehaviour
     {
         player1ScoreText.text = player1Score.ToString();
         player2ScoreText.text = player2Score.ToString();
+    }
+
+    public void RestartGame()
+    {
+        Time.timeScale = 1f;
+        player1Score = 0;
+        player2Score = 0;
+        gameOver = false;
+
+        UpdateScoreDisplay();
+        victoryUI.HideWinner();
+        BallMovement ball = FindAnyObjectByType<BallMovement>();
+
+        if(ball != null)
+        {
+            ball.transform.position = Vector3.zero;
+            ball.RestartBall();
+        }
     }
 }

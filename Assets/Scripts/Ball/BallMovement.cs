@@ -21,7 +21,7 @@ public class BallMovement : MonoBehaviour
         LaunchBall();
     }
 
-    private void RestartBall()
+    public void RestartBall()
     {
         if(!isWaitingToLaunch)
         {
