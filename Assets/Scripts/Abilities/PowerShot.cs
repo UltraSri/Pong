@@ -14,9 +14,11 @@ public class PowerShot : MonoBehaviour
 
     private void Update()
     {
-        KeyCode powerKey = PlayerNumber == 1 ? KeyCode.Q : KeyCode.KeypadEnter;
+        bool powerKeyPressed = PlayerNumber == 1
+            ? Input.GetKeyDown(KeyCode.Q)
+            : Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter);
 
-        if(Input.GetKeyDown(powerKey))
+        if (powerKeyPressed)
         {
             ActivatePowerShot();
         }
@@ -24,29 +26,30 @@ public class PowerShot : MonoBehaviour
 
     private void ActivatePowerShot()
     {
-        if(isArmed)
+        if (isArmed)
         {
+            Debug.Log("Power Shot is already activated!");
             return;
         }
 
-        if(!energyManager.SpendEnergy(PlayerNumber, energyCost))
+        if (energyManager == null || !energyManager.SpendEnergy(PlayerNumber, energyCost))
         {
             return;
         }
 
         isArmed = true;
-
         Debug.Log("Player " + PlayerNumber + " Power Shot Activated!");
     }
 
     public float ConsumePowerShot()
     {
-        if(!isArmed)
+        if (!isArmed)
         {
             return 1f;
         }
-        
+
         isArmed = false;
+        Debug.Log("Player " + PlayerNumber + " Power Shot Consumed!");
         return speedMultiplier;
     }
 }

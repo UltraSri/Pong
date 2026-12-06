@@ -2,28 +2,30 @@ using UnityEngine;
 
 public class BallMovement : MonoBehaviour
 {
-   [Header("Ball Settings")]
-   [SerializeField] private float startingSpeed = 6f;
-   [SerializeField] private float maximumSpeed = 12f;
-   [SerializeField] private float speedIncrease = 0.5f;
+    [Header("Ball Settings")]
+    [SerializeField] private float startingSpeed = 6f;
+    [SerializeField] private float maximumSpeed = 12f;
+    [SerializeField] private float speedIncrease = 0.5f;
 
-   private Rigidbody2D rb;
-   private float currentSpeed;
-   [SerializeField] private float restartDelay = 1f;
-   private bool isWaitingToLaunch;
+    private Rigidbody2D rb;
+    private float currentSpeed;
 
-   private void Awake()
+    [SerializeField] private float restartDelay = 1f;
+    private bool isWaitingToLaunch;
+
+    private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
     }
-   private void Start()
+
+    private void Start()
     {
         LaunchBall();
     }
 
     public void RestartBall()
     {
-        if(!isWaitingToLaunch)
+        if (!isWaitingToLaunch)
         {
             StartCoroutine(RestartAfterDelay());
         }
@@ -32,9 +34,7 @@ public class BallMovement : MonoBehaviour
     private System.Collections.IEnumerator RestartAfterDelay()
     {
         isWaitingToLaunch = true;
-
         yield return new WaitForSeconds(restartDelay);
-
         LaunchBall();
         isWaitingToLaunch = false;
     }
@@ -42,24 +42,42 @@ public class BallMovement : MonoBehaviour
     private void LaunchBall()
     {
         currentSpeed = startingSpeed;
-
         float randomY = Random.Range(-0.6f, 0.6f);
         float directionX = Random.value < 0.5f ? -1f : 1f;
-
         Vector2 direction = new Vector2(directionX, randomY).normalized;
-
         rb.linearVelocity = direction * currentSpeed;
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if(collision.gameObject.CompareTag("Player"))
+        GameObject player = collision.gameObject;
+        if (!player.CompareTag("Player"))
         {
-            currentSpeed = Mathf.Min(currentSpeed + speedIncrease, maximumSpeed);
-
-            Vector2 direction = rb.linearVelocity.normalized;
-            direction.x = -direction.x;
-            rb.linearVelocity = direction * currentSpeed;
+            player = collision.transform.root.gameObject;
         }
+
+        if (!player.CompareTag("Player"))
+        {
+            return;
+        }
+
+        currentSpeed = Mathf.Min(currentSpeed + speedIncrease, maximumSpeed);
+
+        PowerShot powerShot = collision.collider.GetComponentInParent<PowerShot>();
+        if (powerShot == null)
+        {
+            powerShot = player.GetComponentInChildren<PowerShot>();
+        }
+
+        if (powerShot != null)
+        {
+            currentSpeed = Mathf.Min(
+                currentSpeed * powerShot.ConsumePowerShot(),
+                maximumSpeed);
+        }
+
+        Vector2 direction = rb.linearVelocity.normalized;
+        direction.x = -direction.x;
+        rb.linearVelocity = direction * currentSpeed;
     }
 }
