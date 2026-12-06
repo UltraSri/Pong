@@ -9,6 +9,7 @@ public class PowerShot : MonoBehaviour
     [Header("References")]
     [SerializeField] private int PlayerNumber;
     [SerializeField] private EnergyManager energyManager;
+    [SerializeField] private AbilityNotification notification;
 
     private bool isArmed;
 
@@ -38,6 +39,9 @@ public class PowerShot : MonoBehaviour
         }
 
         isArmed = true;
+        notification.ShowMessage(
+            "PLAYER " + PlayerNumber + ": POWER SHOT READY!", 
+            PlayerNumber == 1 ? Color.cyan : new Color(1f, 0.5f, 0f));
         Debug.Log("Player " + PlayerNumber + " Power Shot Activated!");
     }
 

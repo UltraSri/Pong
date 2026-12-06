@@ -12,6 +12,7 @@ public class PaddleBoost : MonoBehaviour
     [SerializeField] private int playerNumber;
     [SerializeField] private PaddleMovement paddle;
     [SerializeField] private EnergyManager energyManager;
+    [SerializeField] private AbilityNotification notification;
 
     private bool isBoosting = false;
 
@@ -30,10 +31,17 @@ public class PaddleBoost : MonoBehaviour
         if(isBoosting)
         return;
 
-        if(energyManager.SpendEnergy(playerNumber, energyCost))
-        return;
+       if(!energyManager.SpendEnergy(playerNumber, energyCost))
+        {
+            notification.ShowMessage("NOT ENOUGH ENERGY!", Color.white);
+            return;
+        }
 
-        StartCoroutine(BoostRoutine());
+        notification.ShowMessage(
+            "PLAYER " + playerNumber + ": PADDLE BOOST ACTIVATED!",
+            playerNumber == 1 ? Color.cyan : new Color(1f, 0.5f, 0f));
+
+            StartCoroutine(BoostRoutine());
     }
 
     private IEnumerator BoostRoutine()

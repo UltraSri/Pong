@@ -12,6 +12,7 @@ public class EnergyShield : MonoBehaviour
     [SerializeField] private int playerNumber;
     [SerializeField] private EnergyManager energyManager;
     [SerializeField] private GameObject sheildVisual;
+    [SerializeField] private AbilityNotification notification;
 
     private bool isActive;
 
@@ -41,6 +42,8 @@ public class EnergyShield : MonoBehaviour
         if(!energyManager.SpendEnergy(playerNumber, energyCost))
         return;
 
+        notification.ShowMessage("PLAYER " + playerNumber + ": ENERGY SHIELD ACTIVATED!",
+        playerNumber == 1 ? Color.cyan : new Color(1f, 0.5f, 0f));
         StartCoroutine(ShieldRoutine());
         Debug.Log("Energy Shield Activated!");
     }
