@@ -132,9 +132,10 @@ GameObject:
   - component: {fileID: 84566664}
   - component: {fileID: 84566666}
   - component: {fileID: 84566667}
+  - component: {fileID: 84566668}
   m_Layer: 0
   m_Name: Player1
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -255,11 +256,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d7e0a5426f1ed646b120288eabf9417, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PaddleBoost
-  boostMultiplier: 10
-  boostDuration: 3
+  boostMultiplier: 15
+  boostDuration: 5
   energyCost: 20
   playerNumber: 1
   paddle: {fileID: 84566666}
+  energyManager: {fileID: 2026120405}
+--- !u!114 &84566668
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 84566662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0551d624ab2109498c1208368726fa1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PowerShot
+  energyCost: 30
+  speedMultiplier: 5
+  PlayerNumber: 1
   energyManager: {fileID: 2026120405}
 --- !u!1 &92636366
 GameObject:
@@ -349,9 +366,10 @@ GameObject:
   - component: {fileID: 165620642}
   - component: {fileID: 165620644}
   - component: {fileID: 165620645}
+  - component: {fileID: 165620646}
   m_Layer: 0
   m_Name: Player2
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -472,11 +490,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d7e0a5426f1ed646b120288eabf9417, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PaddleBoost
-  boostMultiplier: 100
-  boostDuration: 100
+  boostMultiplier: 15
+  boostDuration: 5
   energyCost: 20
   playerNumber: 2
   paddle: {fileID: 165620644}
+  energyManager: {fileID: 2026120405}
+--- !u!114 &165620646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 165620640}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0551d624ab2109498c1208368726fa1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PowerShot
+  energyCost: 30
+  speedMultiplier: 5
+  PlayerNumber: 2
   energyManager: {fileID: 2026120405}
 --- !u!1 &186363534
 GameObject:
@@ -958,7 +992,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 381884878}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 2, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1451,10 +1485,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 381884879}
   - {fileID: 1484772472}
   - {fileID: 1093187588}
   - {fileID: 613757173}
-  - {fileID: 381884879}
   - {fileID: 84566663}
   - {fileID: 165620641}
   m_Father: {fileID: 0}
