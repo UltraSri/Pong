@@ -5,6 +5,7 @@ public class PaddleMovement : MonoBehaviour
 {
    [Header("Movement Settings")]
    [SerializeField]private float moveSpeed = 8f;
+   private float speedMultiplier = 1f;
 
    [Header("Controls")]
    [SerializeField] private KeyCode moveUp;
@@ -53,10 +54,14 @@ public class PaddleMovement : MonoBehaviour
     private void FixedUpdate()
     {
          Vector2 newPosition = rb.position +
-         Vector2.up * moveInput * moveSpeed * Time.fixedDeltaTime;
+         Vector2.up * moveInput * moveSpeed * speedMultiplier * Time.fixedDeltaTime;
 
         newPosition.y = Mathf.Clamp(newPosition.y, -3.5f, 3.5f);
 
         rb.MovePosition(newPosition);
+    }
+    public void SetSpeedMultiplier(float multiplier)
+    {
+        speedMultiplier = multiplier;
     }
 }
