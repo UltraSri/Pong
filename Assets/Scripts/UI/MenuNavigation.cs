@@ -1,20 +1,34 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class MenuNavigation : MonoBehaviour
 {
-    public void OpenGamePlay()
+    private void Start()
     {
-        SceneManager.LoadScene("Main Game");
+        ConnectButton("PlayButton", OpenGamePlay);
+        ConnectButton("ControlsButton", OpenControls);
+        ConnectButton("CreditsButton", OpenCredits);
+        ConnectButton("BackToMenuButton", OpenMainMenu);
     }
 
-    public void OpenControls()
+    private void ConnectButton(string buttonName, UnityEngine.Events.UnityAction action)
     {
-        SceneManager.LoadScene("Controls");
+        GameObject buttonObject = GameObject.Find(buttonName);
+        if (buttonObject == null) return;
+
+        Button button = buttonObject.GetComponent<Button>();
+        if (button == null)
+        {
+            Debug.LogError("Button component not found on: " + buttonName);
+            return;
+        }
+
+        button.onClick.AddListener(action);
     }
 
-    public void OpenCredits()
-    {
-        SceneManager.LoadScene("Credits");
-    }
+    public void OpenGamePlay() { SceneManager.LoadScene("MainGame"); }
+    public void OpenControls() { SceneManager.LoadScene("Controls"); }
+    public void OpenCredits() { SceneManager.LoadScene("Credits"); }
+    public void OpenMainMenu() { SceneManager.LoadScene("MainMenu"); }
 }
