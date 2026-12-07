@@ -26,7 +26,7 @@ public class EnergyShield : MonoBehaviour
 
     private void Update()
     {
-        KeyCode shieldKey = playerNumber == 1 ? KeyCode.E: KeyCode.RightControl;
+        KeyCode shieldKey = playerNumber == 1 ? KeyCode.E: KeyCode.RightAlt;
 
         if(Input.GetKeyDown(shieldKey))
         {
