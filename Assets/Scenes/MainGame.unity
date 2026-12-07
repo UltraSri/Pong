@@ -276,7 +276,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d7e0a5426f1ed646b120288eabf9417, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PaddleBoost
-  boostMultiplier: 10
+  boostMultiplier: 3
   boostDuration: 5
   energyCost: 20
   playerNumber: 1
@@ -531,7 +531,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d7e0a5426f1ed646b120288eabf9417, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PaddleBoost
-  boostMultiplier: 10
+  boostMultiplier: 3
   boostDuration: 5
   energyCost: 20
   playerNumber: 2
